@@ -6,6 +6,11 @@
   <title>{% block title %}Utes Hub | Utah Utes schedules, scores and news{% endblock %}</title>
   <meta name="description" content="{% block description %}Schedules, scores, rankings and the latest video for Utah Utes athletics.{% endblock %}">
 
+  {# Favicon: the red "UH" mark from the header. SVG for modern browsers, PNG fallback, iPhone home screen icon. #}
+  <link rel="icon" href="{% static 'uteshub/images/favicon-32.png' %}" sizes="32x32" type="image/png">
+  <link rel="icon" href="{% static 'uteshub/images/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'uteshub/images/apple-touch-icon.png' %}">
+
   {# Open Graph: link previews in texts, Slack, X, etc. #}
   <meta property="og:site_name" content="Utes Hub">
   <meta property="og:type" content="website">
