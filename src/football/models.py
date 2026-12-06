@@ -9,11 +9,11 @@ MOUNTAIN = ZoneInfo('America/Denver')
 
 
 class Season(models.Model):
-    wins = models.IntegerField(null=True)
-    losses = models.IntegerField(null=True)
+    wins = models.IntegerField(null=True, blank=True)
+    losses = models.IntegerField(null=True, blank=True)
     year = models.CharField(max_length=4, null=True)
-    final_ap_ranking = models.IntegerField(null=True)
-    final_cfp_ranking = models.IntegerField(null=True)
+    final_ap_ranking = models.IntegerField(null=True, blank=True)
+    final_cfp_ranking = models.IntegerField(null=True, blank=True)
     season_meta = models.JSONField(default=dict)
 
     def __str__(self):
