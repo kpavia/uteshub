@@ -47,7 +47,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--uh-accent); out
 
 /* Schedule */
 .uh-date { min-width: 3.5rem; }
-.uh-tag { width: 3.75rem; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+/* Fixed width so opponents line up; no side padding so "Neutral" fits inside. */
+.uh-tag { width: 4rem; padding-left: 0; padding-right: 0; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
 .uh-tag-neutral { border-style: dashed !important; }
 .uh-meta { display: inline-block; max-width: 10em; line-height: 1.3; }
 @media (min-width: 576px) { .uh-meta { max-width: none; } }
