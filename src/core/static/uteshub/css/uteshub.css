@@ -47,12 +47,28 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--uh-accent); out
 
 /* Schedule */
 .uh-date { min-width: 3.5rem; }
-.uh-tag { width: 3.25rem; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+.uh-tag { width: 3.75rem; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+.uh-tag-neutral { border-style: dashed !important; }
 .uh-meta { display: inline-block; max-width: 10em; line-height: 1.3; }
 @media (min-width: 576px) { .uh-meta { max-width: none; } }
-.list-group-item.uh-next { background: var(--uh-hero); color: #fff; border-color: transparent; }
+.list-group-item.uh-next, .uh-post-game.uh-next { background: var(--uh-hero); color: #fff; border-color: transparent; }
 .uh-next .text-muted { color: #CED4DA !important; }
 .uh-next .uh-tag.border { border-color: #B4BAC4 !important; }
+
+/* Schedule: postseason. Each game gets a box with a red top edge and a header. */
+.uh-post-divider .uh-eyebrow { color: var(--uh-accent); }
+.uh-post-divider span { height: 2px; background: var(--uh-accent); }
+.uh-post { border: 1px solid #DEE2E6; border-top: 4px solid var(--uh-accent); border-radius: .5rem; overflow: hidden; }
+.uh-post-header { padding: .75rem; background: #F8F9FA; border-bottom: 1px solid #DEE2E6; }
+.uh-post-logo { width: 80px; height: 48px; object-fit: contain; background: #fff; border: 1px solid rgba(0,0,0,.125); border-radius: .5rem; }
+.uh-post-title { font-size: 1.5rem; line-height: 1.05; letter-spacing: .03em; }
+.uh-post-venue { color: #5C636A; }   /* passes 4.5:1 on the header's gray */
+.uh-champ { display: inline-flex; align-items: center; gap: .35rem; padding: .45em .8em; letter-spacing: .08em; text-transform: uppercase; }
+.uh-min-w-0 { min-width: 0; }
+@media (max-width: 575.98px) {
+  .uh-post-logo { width: 68px; height: 44px; }
+  .uh-post-title { font-size: 1.375rem; }
+}
 
 /* Video thumbnails */
 .uh-thumb img { object-fit: cover; }

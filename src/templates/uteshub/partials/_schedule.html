@@ -5,11 +5,25 @@
       {% if calendar_url %}<a class="fw-bold uh-link py-2" href="{{ calendar_url }}">Subscribe to calendar</a>{% endif %}
     </div>
     {% if schedule %}
+      {# The "Regular season" label only appears once there's a postseason to set it apart from. #}
+      {% if postseason %}<h3 class="uh-eyebrow text-muted mt-3 mb-1">Regular season</h3>{% endif %}
       <ul class="list-group list-group-flush">
-        {% for game in schedule %}
+        {% for game in regular_season %}
           {% include "uteshub/partials/_game_row.html" %}
         {% endfor %}
       </ul>
+
+      {% if postseason %}
+        <div class="uh-post-divider d-flex align-items-center gap-3 mt-4 mb-3">
+          <h3 class="uh-eyebrow mb-0">Postseason</h3>
+          <span class="flex-grow-1" aria-hidden="true"></span>
+        </div>
+        <div class="d-flex flex-column gap-3 mb-3">
+          {% for game in postseason %}
+            {% include "uteshub/partials/_postseason_game.html" %}
+          {% endfor %}
+        </div>
+      {% endif %}
     {% else %}
       <p class="text-muted mb-3">The schedule hasn't been announced yet.</p>
     {% endif %}

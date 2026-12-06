@@ -10,7 +10,7 @@
             <span class="badge rounded-pill bg-utah">In {{ next_game.kickoff|timeuntil }}</span>
           </div>
           <h1 id="hero-heading" class="uh-display uh-hero-title text-uppercase mb-3">
-            Utah {% if next_game.is_home %}vs{% else %}at{% endif %} {{ next_game.opponent }}
+            Utah {% if next_game.is_home %}vs{% else %}at{% endif %} {{ next_game.opponent|default:"TBA" }}
           </h1>
           <p class="fs-5 text-white-50 mb-4">
             {{ next_game.kickoff|timezone:"America/Denver"|date:"l, N j" }} · {% include "uteshub/partials/_kickoff.html" with game=next_game %}
@@ -67,7 +67,7 @@
           <div class="uh-stat rounded-3 p-3 mt-3 d-flex flex-wrap justify-content-between align-items-center gap-2 position-relative">
             <span class="uh-eyebrow text-white-50">Last result · {{ last_game.kickoff|timezone:"America/Denver"|date:"N j" }}</span>
             <span class="fw-bold uh-tabular">
-              {% if last_game.recap_url %}<a class="stretched-link text-white text-decoration-none" href="{{ last_game.recap_url }}">{% endif %}{% include "uteshub/partials/_score.html" with game=last_game %} {% if last_game.is_home %}vs{% else %}at{% endif %} {{ last_game.opponent }}{% if last_game.recap_url %}</a>{% endif %}
+              {% if last_game.recap_url %}<a class="stretched-link text-white text-decoration-none" href="{{ last_game.recap_url }}">{% endif %}{% include "uteshub/partials/_score.html" with game=last_game %} {% if last_game.is_home %}vs{% else %}at{% endif %} {{ last_game.opponent|default:"TBA" }}{% if last_game.recap_url %}</a>{% endif %}
             </span>
           </div>
         {% endif %}

@@ -18,15 +18,21 @@ LOCAL_HOSTS = ['localhost', 'localhost:8000', '127.0.0.1', '127.0.0.1:8000']
 
 
 def _record(games):
-    """Overall and conference records as 'W-L' strings. Ties are skipped."""
+    """Overall and conference records as 'W-L' strings. Ties are skipped.
+
+    Postseason games (conference title game, bowls, playoff) count toward the
+    overall record only, never the conference record, even if they're still
+    marked as conference games.
+    """
     wins = losses = conf_wins = conf_losses = 0
     for game in games:
+        counts_for_conference = game.is_conference_game and not game.is_postseason
         if game.result == 'W':
             wins += 1
-            conf_wins += game.is_conference_game
+            conf_wins += counts_for_conference
         elif game.result == 'L':
             losses += 1
-            conf_losses += game.is_conference_game
+            conf_losses += counts_for_conference
     return {
         'overall': f'{wins}-{losses}',
         'conference': f'{conf_wins}-{conf_losses}',
@@ -96,6 +102,8 @@ def index(request):
     context = {
         'season': season.year if season else current_season,
         'schedule': schedule,
+        'regular_season': [game for game in schedule if not game.is_postseason],
+        'postseason': [game for game in schedule if game.is_postseason],
         'next_game': upcoming[0] if upcoming else None,
         'last_game': played[-1] if played else None,
         'record': _record(schedule) if played else None,

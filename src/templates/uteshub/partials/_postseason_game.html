@@ -1,0 +1,17 @@
+{# One postseason game: a header with the game's logo and title, then the usual game line. #}
+<article class="uh-post" aria-labelledby="postseason-{{ game.pk }}">
+  <header class="uh-post-header d-flex align-items-center gap-3">
+    {% if game.postseason_logo_url %}
+      <img class="uh-post-logo flex-shrink-0" src="{{ game.postseason_logo_url }}" alt="" width="80" height="48" loading="lazy">
+    {% endif %}
+    <div class="flex-grow-1 uh-min-w-0">
+      <h4 id="postseason-{{ game.pk }}" class="uh-display uh-post-title text-uppercase mb-0">{{ game.postseason_title|default:"Postseason" }}</h4>
+      {% if game.venue %}<p class="small uh-post-venue mt-1 mb-0">{{ game.venue }}</p>{% endif %}
+      {% if game.won_title %}{% include "uteshub/partials/_champions_badge.html" with extra_classes="d-sm-none mt-2" %}{% endif %}
+    </div>
+    {% if game.won_title %}{% include "uteshub/partials/_champions_badge.html" with extra_classes="d-none d-sm-inline-flex flex-shrink-0" %}{% endif %}
+  </header>
+  <div class="uh-post-game px-3 py-3{% if game == next_game %} uh-next{% endif %}">
+    {% include "uteshub/partials/_game_line.html" %}
+  </div>
+</article>
